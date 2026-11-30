@@ -1,0 +1,121 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+:root {
+  /* Primary */
+  --red-400: hsl(0, 100%, 74%);
+  --green-400: hsl(154, 59%, 51%);
+
+  /* Accent */
+  --purple-700: hsl(248, 32%, 49%);
+
+  /* Neutral */
+  --gray-900: hsl(249, 10%, 26%);
+  --purple-350: hsl(246, 25%, 77%);
+  /* /for text  */
+  --whitre-text: hsl(0, 0%, 100%);
+}
+
+body {
+  background: url(./images/bg-intro-mobile.png) no-repeat center var(--red-400);
+  font-family: "Poppins";
+  font-size: clamp(1rem, 5vw, 1.4rem);
+}
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: min(2rem, 10%);
+  gap: 4rem;
+  height: 80vh;
+  color: var(--whitre-text);
+}
+.one,
+.two {
+  width: min(40rem, 90%);
+}
+.one {
+  h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+  }
+  p {
+    font-size: clamp(1rem, 5vw, 1.5rem);
+  }
+}
+.Price {
+  background-color: var(--purple-700);
+  text-align: center;
+  padding: 1.8rem;
+  border-radius: 1rem;
+  span {
+    color: var(--purple-350);
+    font-size: 1rem;
+  }
+}
+from {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background-color: var(--whitre-text);
+  /*box style*/
+  padding: 1rem;
+  margin-block-start: 1.5rem;
+  border-radius: 1rem;
+}
+input,
+button {
+  font-size: 1.8rem;
+  cursor: pointer;
+
+  /* box style  */
+  padding: 0.5rem;
+  border-radius: 0.4rem;
+  border: solid 1px var(--purple-350);
+}
+button {
+  color: var(--whitre-text);
+  background-color: var(--green-400);
+}
+.Summit {
+  width: 100%;
+  color: var(--gray-900);
+  text-align: center;
+
+  input {
+    position: relative;
+    right: min(8%, 1rem);
+  }
+  input:hover {
+    background-color: var(--purple-700);
+  }
+  span {
+    display: block;
+    color: var(--red-400);
+  }
+}
+.input{
+  background-repeat: no-repeat;
+}
+@media (min-width: 500px) {
+  /* That are wider of 500px  */
+  body {
+    background: url(./images/bg-intro-desktop.png) no-repeat center
+      var(--red-400);
+  }
+  .one {
+    grid-area: one;
+  }
+  .two {
+    grid-area: two;
+  }
+  main {
+    display: grid;
+    grid-template-columns: auto 2fr 1fr;
+    grid-template-areas: 'one two';
+    /* mrgine  */
+    margin: auto;
+    width:min(1000px,90%);
+  }
+}
